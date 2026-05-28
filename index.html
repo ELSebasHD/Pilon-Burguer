@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pilon Burguer 🍔</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#f4f4f4;
+font-family:'Nunito',sans-serif;
+transition:.3s;
+}
+
+.pb{
+padding-bottom:120px;
+}
+
+/* HEADER */
+
+.pb-header{
+background:linear-gradient(135deg,#FFD700,#FF8C00);
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+border-bottom:5px solid #cc2200;
+flex-wrap:wrap;
+}
+
+.pb-left{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.pb-logo{
+width:90px;
+height:90px;
+border-radius:50%;
+overflow:hidden;
+background:#fff;
+border:4px solid #cc2200;
+}
+
+.pb-logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.pb-name{
+font-family:'Bangers',cursive;
+font-size:2.5rem;
+letter-spacing:2px;
+color:#222;
+}
+
+.pb-tag{
+background:#fff;
+display:inline-block;
+padding:5px 12px;
+border-radius:20px;
+font-size:.75rem;
+font-weight:800;
+margin-top:4px;
+color:#cc2200;
+}
+
+/* BOTON MODO */
+
+.theme-btn{
+background:#222;
+color:#fff;
+border:none;
+padding:10px 18px;
+border-radius:30px;
+font-family:'Fredoka One',cursive;
+cursor:pointer;
+font-size:.9rem;
+transition:.3s;
+}
+
+.theme-btn:hover{
+transform:scale(1.05);
+}
+
+/* BODY */
+
+.pb-body{
+padding:15px;
+}
+
+.pb-sec{
+font-family:'Bangers',cursive;
+font-size:1.9rem;
+color:#cc2200;
+margin:25px 0 12px;
+border-bottom:3px solid #FFD700;
+padding-bottom:5px;
+}
+
+.pb-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.pb-card{
+background:#fff;
+border:2px solid #FFD700;
+border-radius:15px;
+padding:12px;
+transition:.2s;
+}
+
+.pb-card:hover{
+transform:scale(1.02);
+}
+
+.pb-card.red{
+border-color:#cc2200;
+background:#fff7f7;
+}
+
+.pb-card.full{
+grid-column:1/-1;
+}
+
+.pb-iname{
+font-family:'Fredoka One',cursive;
+font-size:1rem;
+color:#cc2200;
+margin-bottom:6px;
+}
+
+.pb-desc{
+font-size:.73rem;
+color:#555;
+line-height:1.4;
+margin-bottom:10px;
+}
+
+.pb-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.pb-price{
+background:#cc2200;
+color:#fff;
+padding:5px 12px;
+border-radius:20px;
+font-family:'Bangers',cursive;
+font-size:1.1rem;
+}
+
+/* BOTONES */
+
+.add-btn{
+width:35px;
+height:35px;
+border:none;
+border-radius:50%;
+background:#cc2200;
+color:#fff;
+font-size:1.4rem;
+cursor:pointer;
+font-weight:bold;
+}
+
+.qty-box{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.qty-btn{
+width:28px;
+height:28px;
+border:none;
+border-radius:50%;
+background:#cc2200;
+color:#fff;
+font-size:1rem;
+cursor:pointer;
+}
+
+.qty{
+font-weight:800;
+color:#cc2200;
+min-width:20px;
+text-align:center;
+}
+
+/* CARRITO */
+
+.cart-bar{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fff;
+border-top:4px solid #FFD700;
+padding:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 -4px 20px rgba(0,0,0,.15);
+}
+
+.cart-total{
+font-family:'Bangers',cursive;
+font-size:1.5rem;
+color:#cc2200;
+}
+
+.cart-btn{
+background:#25D366;
+color:#fff;
+border:none;
+padding:12px 18px;
+border-radius:40px;
+font-family:'Fredoka One',cursive;
+font-size:.9rem;
+cursor:pointer;
+}
+
+.empty{
+font-size:.8rem;
+color:#777;
+}
+
+/* MODO NOCHE */
+
+body.dark{
+background:#121212;
+color:#fff;
+}
+
+body.dark .pb-header{
+background:linear-gradient(135deg,#222,#000);
+border-bottom:5px solid #FFD700;
+}
+
+body.dark .pb-card{
+background:#1f1f1f;
+border-color:#444;
+}
+
+body.dark .pb-card.red{
+background:#2a1a1a;
+}
+
+body.dark .pb-desc{
+color:#ccc;
+}
+
+body.dark .pb-iname{
+color:#FFD700;
+}
+
+body.dark .pb-sec{
+color:#FFD700;
+border-bottom:3px solid #cc2200;
+}
+
+body.dark .cart-bar{
+background:#1a1a1a;
+border-top:4px solid #444;
+}
+
+body.dark .cart-total{
+color:#FFD700;
+}
+
+body.dark .empty{
+color:#ccc;
+}
+
+body.dark .theme-btn{
+background:#FFD700;
+color:#222;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+.pb-grid{
+grid-template-columns:1fr;
+}
+
+.pb-name{
+font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="pb">
+
+<!-- HEADER -->
+
+<div class="pb-header">
+
+<div class="pb-left">
+
+<div class="pb-logo">
+<img src="logo.png" alt="logo">
+</div>
+
+<div>
+<div class="pb-name">Pilon Burguer</div>
+<div class="pb-tag">🍔 Calidad y sabor brutal</div>
+</div>
+
+</div>
+
+<button class="theme-btn" onclick="toggleModo()">
+🌙 Modo Noche
+</button>
+
+</div>
+
+<!-- BODY -->
+
+<div class="pb-body">
+
+<div class="pb-sec">🍔 Hamburguesas</div>
+<div class="pb-grid" id="hamburguesas"></div>
+
+<div class="pb-sec">🌭 Perros</div>
+<div class="pb-grid" id="perros"></div>
+
+<div class="pb-sec">🍟 Salchipapas y Mazorcadas</div>
+<div class="pb-grid" id="salchipapas"></div>
+
+<div class="pb-sec">🔥 Especiales</div>
+<div class="pb-grid" id="especiales"></div>
+
+<div class="pb-sec">➕ Adicionales</div>
+<div class="pb-grid" id="adicionales"></div>
+
+<div class="pb-sec">🥤 Bebidas</div>
+<div class="pb-grid" id="bebidas"></div>
+
+</div>
+
+</div>
+
+<!-- CARRITO -->
+
+<div class="cart-bar">
+
+<div>
+
+<div class="empty" id="cartCount">
+🛒 No hay productos
+</div>
+
+<div class="cart-total" id="cartTotal">
+$0
+</div>
+
+</div>
+
+<button class="cart-btn" onclick="pedirWhatsapp()">
+Pedir 📲
+</button>
+
+</div>
+
+<script>
+
+const productos = [
+
+{
+id:1,
+categoria:"hamburguesas",
+nombre:"Hamburguesa Pilona",
+desc:"Carne de res, tocineta, tajada madura, pepinillos, chorizo, maíz y salsa especial",
+precio:17000,
+red:true,
+full:true
+},
+
+{
+id:2,
+categoria:"hamburguesas",
+nombre:"Tradicional Res",
+desc:"Hamburguesa tradicional de carne",
+precio:10000
+},
+
+{
+id:3,
+categoria:"hamburguesas",
+nombre:"Tradicional Pollo",
+desc:"Hamburguesa tradicional de pollo",
+precio:11000
+},
+
+{
+id:4,
+categoria:"hamburguesas",
+nombre:"Doble Carne",
+desc:"Hamburguesa con doble carne",
+precio:14000
+},
+
+{
+id:5,
+categoria:"hamburguesas",
+nombre:"Mixta",
+desc:"Hamburguesa de carne y pollo",
+precio:15000
+},
+
+{
+id:6,
+categoria:"perros",
+nombre:"Perro Americano",
+desc:"Salchicha, queso, papa ripio y salsas",
+precio:9000
+},
+
+{
+id:7,
+categoria:"perros",
+nombre:"Perro Pilón",
+desc:"Carne, pollo, guacamole y queso",
+precio:16000,
+red:true
+},
+
+{
+id:8,
+categoria:"perros",
+nombre:"Choriperro",
+desc:"Chorizo, queso y salsas",
+precio:10000
+},
+
+{
+id:9,
+categoria:"salchipapas",
+nombre:"Salchipapa",
+desc:"Papa francesa, salchicha y queso",
+precio:10000
+},
+
+{
+id:10,
+categoria:"salchipapas",
+nombre:"Salchimix",
+desc:"Papa francesa, carne, pollo y queso",
+precio:15000
+},
+
+{
+id:11,
+categoria:"salchipapas",
+nombre:"Mazorcada",
+desc:"Carne, pollo, chorizo, maíz y queso",
+precio:16000
+},
+
+{
+id:12,
+categoria:"especiales",
+nombre:"Patacón",
+desc:"Carne, pollo, chorizo y guacamole",
+precio:18000,
+full:true
+},
+
+{
+id:13,
+categoria:"especiales",
+nombre:"Burritos",
+desc:"Carne, queso y tortilla",
+precio:10000
+},
+
+{
+id:14,
+categoria:"especiales",
+nombre:"Nuggets",
+desc:"Nuggets de pollo con salsa",
+precio:10000
+},
+
+{
+id:15,
+categoria:"especiales",
+nombre:"Churrasquito",
+desc:"200g de carne con papas",
+precio:18000,
+red:true
+},
+
+{
+id:16,
+categoria:"adicionales",
+nombre:"Tajada Madura",
+desc:"Porción adicional",
+precio:1000
+},
+
+{
+id:17,
+categoria:"adicionales",
+nombre:"Papa Francesa",
+desc:"Porción adicional",
+precio:3000
+},
+
+{
+id:18,
+categoria:"adicionales",
+nombre:"Tocineta",
+desc:"Porción adicional",
+precio:3000
+},
+
+{
+id:19,
+categoria:"adicionales",
+nombre:"Chorizo",
+desc:"Porción adicional",
+precio:3000
+},
+
+{
+id:20,
+categoria:"bebidas",
+nombre:"Gaseosa 400ml",
+desc:"Bebida fría",
+precio:4000
+},
+
+{
+id:21,
+categoria:"bebidas",
+nombre:"Gaseosa 1.5L",
+desc:"Bebida fría",
+precio:8000
+}
+
+];
+
+const carrito = {};
+
+function dinero(n){
+return "$" + n.toLocaleString("es-CO");
+}
+
+function controlHTML(p){
+
+const qty = carrito[p.id] || 0;
+
+if(qty===0){
+
+return `
+<button class="add-btn" onclick="agregar(${p.id})">
++
+</button>
+`;
+
+}
+
+return `
+
+<div class="qty-box">
+
+<button class="qty-btn" onclick="quitar(${p.id})">
+-
+</button>
+
+<div class="qty">
+${qty}
+</div>
+
+<button class="qty-btn" onclick="agregar(${p.id})">
++
+</button>
+
+</div>
+
+`;
+
+}
+
+function render(){
+
+const categorias = [
+"hamburguesas",
+"perros",
+"salchipapas",
+"especiales",
+"adicionales",
+"bebidas"
+];
+
+categorias.forEach(cat=>{
+
+const contenedor = document.getElementById(cat);
+
+const filtrados = productos.filter(p=>p.categoria===cat);
+
+contenedor.innerHTML = filtrados.map(p=>`
+
+<div class="pb-card ${p.red ? 'red':''} ${p.full ? 'full':''}">
+
+<div class="pb-iname">
+${p.red ? '🔥 ':''}${p.nombre}
+</div>
+
+<div class="pb-desc">
+${p.desc}
+</div>
+
+<div class="pb-bottom">
+
+<span class="pb-price">
+${dinero(p.precio)}
+</span>
+
+<div id="ctrl-${p.id}">
+${controlHTML(p)}
+</div>
+
+</div>
+
+</div>
+
+`).join('');
+
+});
+
+}
+
+function agregar(id){
+
+carrito[id] = (carrito[id] || 0) + 1;
+
+actualizar();
+
+}
+
+function quitar(id){
+
+if(!carrito[id]) return;
+
+carrito[id]--;
+
+if(carrito[id] <= 0){
+
+delete carrito[id];
+
+}
+
+actualizar();
+
+}
+
+function actualizar(){
+
+productos.forEach(p=>{
+
+document.getElementById(`ctrl-${p.id}`).innerHTML = controlHTML(p);
+
+});
+
+let total = 0;
+let cantidad = 0;
+
+for(let id in carrito){
+
+const producto = productos.find(p=>p.id==id);
+
+total += producto.precio * carrito[id];
+
+cantidad += carrito[id];
+
+}
+
+document.getElementById("cartTotal").innerText = dinero(total);
+
+document.getElementById("cartCount").innerText =
+cantidad > 0
+? `🛒 ${cantidad} productos`
+: "🛒 No hay productos";
+
+}
+
+function pedirWhatsapp(){
+
+if(Object.keys(carrito).length===0){
+
+alert("Agrega productos primero 🍔");
+
+return;
+
+}
+
+let mensaje = "Hola Pilon Burguer 🍔%0AQuiero pedir:%0A%0A";
+
+let total = 0;
+
+for(let id in carrito){
+
+const p = productos.find(x=>x.id==id);
+
+mensaje += `• ${carrito[id]}x ${p.nombre} - ${dinero(p.precio * carrito[id])}%0A`;
+
+total += p.precio * carrito[id];
+
+}
+
+mensaje += `%0A💰 TOTAL: ${dinero(total)}`;
+
+window.open(`https://wa.me/573105309080?text=${mensaje}`);
+
+}
+
+function toggleModo(){
+
+document.body.classList.toggle("dark");
+
+const boton = document.querySelector(".theme-btn");
+
+if(document.body.classList.contains("dark")){
+
+boton.innerHTML = "☀️ Modo Día";
+
+}else{
+
+boton.innerHTML = "🌙 Modo Noche";
+
+}
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
